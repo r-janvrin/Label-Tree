@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "access_check-client-side-solution",
+    "id": "3983a60c-7ad0-4e35-bdc3-9ec87596329f",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.22.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Display user access to a group"
+      },
+      "longDescription": {
+        "default": "Display if the signed-in user is in any number of Microsoft Security Groups"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "access_check Feature",
+        "description": "The feature that activates elements of the access_check solution.",
+        "id": "62650eb1-d24b-4c6c-9aed-e531de49dddd",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/access_check.sppkg"
+  }
+}

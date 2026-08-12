@@ -1,0 +1,175 @@
+.labelTree {
+  color: #201f1e;
+}
+
+.header {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.configError {
+  margin-bottom: 12px;
+}
+
+.treeContainer {
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  padding: 4px 0;
+}
+
+.emptyState {
+  padding: 16px;
+  color: #605d5c;
+  font-style: italic;
+}
+
+.treeNode {
+  width: 100%;
+}
+
+.treeRow {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 8px 4px 0;
+}
+
+.rootRow {
+  font-weight: 600;
+  background-color: #faf9f8;
+}
+
+.childRow {
+  font-weight: 400;
+}
+
+.chevronSlot {
+  width: 20px;
+  display: flex;
+  align-items: center;
+  align-self: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 2px;
+
+  &:hover {
+    background-color: #edebe9;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0078d4;
+    outline-offset: 1px;
+  }
+}
+
+.chevron {
+  font-size: 20px;
+  color: #605e5c;
+}
+
+.accessIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  flex-shrink: 0;
+  margin-right: 4px;
+
+  // Disabled checkbox is used purely as a read-only access indicator,
+  // so restore full-opacity styling instead of the default "disabled" look.
+  :global(.ms-Checkbox-checkbox) {
+    opacity: 1;
+  }
+}
+
+.nodeLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nodeLabelLink {
+  display: flex;
+  color: #0078d4;
+  text-decoration: none;
+  flex: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+
+  &:visited {
+    color: #0078d4;
+  }
+}
+
+.nodeDescription {
+  margin-left: 10px;
+  color: #605e5c;
+  font-weight: 400;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerLink {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;           // lets nodeLabel's text-overflow ellipsis still work
+  text-decoration: none;
+  color: inherit;          // don't force root rows to look like blue links overall
+  cursor: pointer;
+
+  &:hover .nodeLabel,
+  &:focus-visible .nodeLabel {
+    text-decoration: underline;
+    color: #0078d4;
+  }
+}
+
+.expandedChevron {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;           // lets nodeLabel's text-overflow ellipsis still work
+  text-decoration: none;
+  color: inherit;          // don't force root rows to look like blue links overall
+  cursor: pointer;
+
+  &:hover .nodeLabel,
+  &:focus-visible .nodeLabel {
+    text-decoration: underline;
+  }
+}
+
+.clickableRow {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  flex: 5;
+  min-width: 0;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #f3f2f1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0078d4;
+    outline-offset: -2px;
+  }
+}
+
+.childrenContainer {
+  width: 100%;
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "label-tree-web-part": {
+      "components" : [
+        {
+          "entrypoint": "./lib/webparts/labelTree/LabelTreeWebPart.js",
+          "manifest": "./src/webparts/labelTree/LabelTreeWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "LabelTreeWebPartStrings": "lib/webparts/labelTree/loc/{locale}.js",
+    "PropertyControlStrings": "node_modules/@pnp/spfx-property-controls/lib/loc/{locale}.js"
+  }
+}

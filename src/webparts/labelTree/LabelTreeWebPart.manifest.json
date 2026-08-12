@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "bde75827-0a2d-4cf8-8047-20ce0d0fe29c",
+  "alias": "LabelTreeWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "Advanced" },
+      "title": { "default": "Label Tree" },
+      "description": { "default": "Displays a drill-down tree of labels/groups with an access-indicator checkbox on each root node." },
+      "officeFabricIconFontName": "BulletedTreeList",
+      "properties": {
+        "title": "Label Access Tree",
+        "defaultExpandRoots": false
+      }
+    }
+  ]
+}
