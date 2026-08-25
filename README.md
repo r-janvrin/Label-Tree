@@ -1,5 +1,3 @@
-# access_check
-
 ## Summary
 
 This Solution contains the Label Tree webpart for SPFx. The user provides a list of items and security groups and the part automatically checks and displays access for the signed-in user. It is important to note that this feature should not be used as a security feature, only as visual display for improved user experience.
