@@ -1,7 +1,6 @@
 import { IAccessService } from './IAccessService';
 import { WebPartContext } from '@microsoft/sp-webpart-base';
 import { MSGraphClientV3 } from '@microsoft/sp-http';
-import { get_list_items } from './QueryListService'
 
 function storeMap(key: string, m: Map<string, boolean>): void{
   localStorage.setItem(key, JSON.stringify(Array.from(m)));
@@ -31,7 +30,6 @@ export class AccessService implements IAccessService{
 
     //Takes a list of group IDs and returns a map of each group and whether the user is in that group
     public async hasAccess(groupIds: string[]): Promise<{map: Map<string, boolean>, err: string}> {
-        console.log(await get_list_items(this.context));
         const result = new Map<string, boolean>();
         const invalid_ids: Set<string> = new Set<string>();
         
