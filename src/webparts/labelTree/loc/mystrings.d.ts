@@ -2,6 +2,7 @@ declare interface ILabelTreeWebPartStrings {
   PropertyPaneDescription: string;
   BasicGroupName: string;
   TitleFieldLabel: string;
+  ListFieldLabel: string;
   DefaultExpandRootsFieldLabel: string;
   LabelRowsGroupName: string;
   LabelRowsFieldLabel: string;

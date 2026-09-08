@@ -21,8 +21,11 @@ import { ILabelNode } from './models/ILabelNode';
 import { ILabelRow } from './models/ILabelRow';
 import { buildLabelTree } from './utils/buildLabelTree';
 
+import { get_list_items } from './services/QueryListService'
+
 export interface ILabelTreeWebPartProps {
   title: string;
+  useList: boolean;
   defaultExpandRoots: boolean;
   /** Flat rows edited in the property pane's collection-data grid. */
   labelRows: ILabelRow[];
@@ -31,8 +34,23 @@ export interface ILabelTreeWebPartProps {
 export default class LabelTreeWebPart extends BaseClientSideWebPart<ILabelTreeWebPartProps> {
   private accessService!: IAccessService;
 
-  protected onInit(): Promise<void> {
+  private rows!: ILabelRow[]
+
+  protected async onInit(): Promise<void> {
     this.accessService = new AccessService(this.context);
+
+    this.rows = this.properties.labelRows;
+
+    if(this.properties.useList){
+      try{
+        this.rows = await get_list_items(this.context);
+      }
+      catch(error: any){ // eslint-disable-line @typescript-eslint/no-explicit-any
+        console.error(error)
+      }
+    }
+      
+
     return super.onInit();
   }
 
@@ -58,7 +76,7 @@ export default class LabelTreeWebPart extends BaseClientSideWebPart<ILabelTreeWe
    * (missing id/name, bad parentId reference, or a parent cycle).
    */
   private getLabelTrees(): { labels: ILabelNode[]; uniqueIds: string[], error?: string } {
-    const rows = this.properties.labelRows;
+    const rows = this.rows;
 
     if (!rows || rows.length === 0) {
       return { labels: [], uniqueIds: [] };
@@ -98,6 +116,9 @@ export default class LabelTreeWebPart extends BaseClientSideWebPart<ILabelTreeWe
               groupFields: [
                 PropertyPaneTextField('title', {
                   label: strings.TitleFieldLabel
+                }),
+                PropertyPaneToggle('useList', {
+                  label: strings.ListFieldLabel
                 }),
                 PropertyPaneToggle('defaultExpandRoots', {
                   label: strings.DefaultExpandRootsFieldLabel
