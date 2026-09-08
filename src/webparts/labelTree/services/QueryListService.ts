@@ -26,7 +26,7 @@ export async function get_list_items (context: WebPartContext): Promise<ILabelRo
     });
 
     const rows: ILabelRow[] = []
-    result.Row.forEach( (item: any) => 
+    result.Row.forEach( (item: any) => // eslint-disable-line @typescript-eslint/no-explicit-any
         rows.push({
             name: item.Title ?? "INVALID_NAME",
             parentId: item.ParentName,

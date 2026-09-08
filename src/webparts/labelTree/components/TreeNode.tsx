@@ -48,7 +48,20 @@ export const TreeNode: React.FC<ITreeNodeProps> = (props) => {
     return (
       <span className={styles.accessIndicator}>
         <TooltipHost content={access ? 'You have access to this group' : 'You do not have access to this group'}>
-          <Checkbox checked={access} disabled label={undefined} />
+          <Checkbox
+           checked={access} 
+           disabled 
+           label={undefined} 
+           styles={{
+            checkbox: {
+              backgroundColor: access ? '#3fba3f' : '#ffffff',
+              borderColor: access ? '#2e8b2e' : '#c2c2c2',
+            },
+            checkmark: {
+              color: '#fff',
+            },
+          }}
+          />
         </TooltipHost>
       </span>
     );
