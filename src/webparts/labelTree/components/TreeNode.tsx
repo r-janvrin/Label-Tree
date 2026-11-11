@@ -19,8 +19,11 @@ export const TreeNode: React.FC<ITreeNodeProps> = (props) => {
   const isExpanded = expandedIds.has(node.name);
   const access = accessMap.get(node.groupId ?? "");
 
+  const isBulletRow = !(node.url || isRoot || hasChildren)
+  const bonusIndent = isBulletRow ? 30 : 0
+
   const rowClassName = [
-    styles.treeRow,
+    (isBulletRow) ? styles.treeBulletRow : styles.treeRow,
     isRoot ? styles.rootRow : styles.childRow
   ].join(' ');
 
@@ -47,7 +50,7 @@ export const TreeNode: React.FC<ITreeNodeProps> = (props) => {
     }
     return (
       <span className={styles.accessIndicator}>
-        <TooltipHost content={access ? 'You have access to this group' : 'You do not have access to this group'}>
+        <TooltipHost content={access ? 'You have access to this report' : 'You do not have access to this report'}>
           <Checkbox
            checked={access} 
            disabled 
@@ -70,18 +73,25 @@ export const TreeNode: React.FC<ITreeNodeProps> = (props) => {
   const renderLabel = (): JSX.Element => {
     if (node.url) { //Check mark with link
       return (
-        <a className={styles.headerLink} href={node.url} target="_blank" rel="noopener noreferrer">
-          <span className={styles.nodeLabel}>{node.name}</span>
-        </a>
+        <span className={styles.rowContentStacked}>
+          <a className={styles.stackedLink} href={node.url} target="_blank" rel="noopener noreferrer">
+            <span className={styles.nodeLabel}>{node.name}</span>
+          </a>
+          {hasChildren ? 
+          <span 
+            className={styles.chevronBelow}
+            role="button"
+            tabIndex={0}
+            onClick={toggle}
+            onKeyDown={onChevronKeyDown}>
+            <Icon iconName={isExpanded ? 'ChevronDown' : 'ChevronRight'} className={styles.smallChevron} />
+            <span className={styles.chevronText}>Included Reports</span>
+          </span>
+          : <span className={styles.chevronText}>Reports Not Provided</span>}
+          
+        </span>
         );
     }
-    // if (node.url) { //link with no Access
-    //   return (
-    //     <a className={styles.nodeLabelLink} href={node.url} target="_blank" rel="noopener noreferrer">
-    //       <span className={styles.nodeLabel}>{node.name}</span>
-    //     </a>
-    //     );
-    // }
     if (hasChildren) { //Expand chevron box to cover entire row - Has children but no link
       return (
         <span
@@ -97,6 +107,14 @@ export const TreeNode: React.FC<ITreeNodeProps> = (props) => {
         </span>
       );
     }
+    if (isBulletRow) {
+      return (<a>
+        <span 
+          className={styles.nodeLabel}
+        >
+            •{node.name}</span>
+      </a>)
+    }
     return (
       <a>
         <span className={styles.nodeLabel}>{node.name}</span>
@@ -106,29 +124,10 @@ export const TreeNode: React.FC<ITreeNodeProps> = (props) => {
 
   return (
     <div className={styles.treeNode}>
-      <div className={rowClassName} style={{ paddingLeft: level * 20 }}>
-        {!(hasChildren && !node.url) ? 
-        <span
-          className={styles.chevronSlot}
-          onClick={hasChildren ? toggle : undefined}
-          role={hasChildren ? 'button' : undefined}
-          aria-expanded={hasChildren ? isExpanded : undefined}
-          aria-label={hasChildren ? (isExpanded ? 'Collapse' : 'Expand') : undefined}
-          tabIndex={hasChildren ? 0 : undefined}
-          onKeyDown={hasChildren ? onChevronKeyDown : undefined}
-        >
-          {hasChildren ? (
-            <Icon iconName={isExpanded ? 'ChevronDown' : 'ChevronRight'} className={styles.chevron} />
-          ) : null}
-        </span> : null}
-
+      <div className={rowClassName} style={{ paddingLeft: level * 20 + bonusIndent}}>
         {node.groupId && node.url ? renderAccessIndicator() : null}
 
         {renderLabel()}
-        
-
-        
-        
       </div>
 
       {hasChildren && isExpanded ? (

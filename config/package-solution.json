@@ -3,7 +3,7 @@
   "solution": {
     "name": "access_check-client-side-solution",
     "id": "3983a60c-7ad0-4e35-bdc3-9ec87596329f",
-    "version": "1.0.0.2",
+    "version": "1.0.0.3",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
@@ -30,7 +30,7 @@
         "title": "access_check Feature",
         "description": "The feature that activates elements of the access_check solution.",
         "id": "62650eb1-d24b-4c6c-9aed-e531de49dddd",
-        "version": "1.0.0.0"
+        "version": "1.0.0.3"
       }
     ]
   },
