@@ -30,17 +30,39 @@ No additional permissions required at this time.
 
 ---
 
-## Minimal Path to Awesome
+## Getting started
+### Clone repository and install dependencies
 
 - Clone this repository
 - Ensure that you are at the solution folder
 - in the command-line run:
   - `npm install -g @rushstack/heft`
   - `npm install`
-  - `heft start`
 
 Other build commands can be listed using `heft --help`.
 
+### Deploying to SharePoint
+When you have made changes:
+- Test in local browser
+  - `heft build`
+  - `heft start --nobrowser`
+  - Go to your local workbench and view
+- Get ready to move to SharePoint
+  - `heft package-solution --production`
+- Go to SharePoint and upload to the App Catalogue
+
+## Overview of important files and folders
+LabelTreeWebPart.ts: The main body of the web part. Contains web part property specifications as well as start-up behaviour.
+
+utils/buildLabelTree.ts: Creates the tree relationship from a flat array of list items. Also validates tree for things that may crash it.
+
+services/AccessService.ts, services/QueryListService.ts: Functions that are used to check access to security groups and fetch items from the Data Portal Apps list, respectively. 
+
+components/LabelTree.tsx: Uses react framework to define how the web part should be built. Checks access to security groups using AccessService. 
+
+components/TreeNode.tsx: Uses react framework to display a node in the web part. Called for each node to display access and link to a report.
+
+components/LabelTree.module.scss: Formatting rules for LabelTree.tsx and TreeNode.tsx
 
 ## References
 

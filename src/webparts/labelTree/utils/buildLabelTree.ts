@@ -38,6 +38,7 @@ export function buildLabelTree(rows: ILabelRow[]): IBuildLabelTreeResult {
   }
 
   // Validate parent references and detect cycles.
+  //I'm not sure I actually want to have one invalid parent ID crash the whole tree?
   for (const row of rows) {
     const parentId = (row.parentId || '').trim();
     if (!parentId) {
@@ -46,7 +47,7 @@ export function buildLabelTree(rows: ILabelRow[]): IBuildLabelTreeResult {
     if (parentId === row.name) {
       return { tree: [], uniqueIds: [], error: `Row "${row.name}" lists itself as its own parent.` };
     }
-    if (!byId.has(parentId)) {
+    if (!byId.has(parentId)) { 
       return {
         tree: [],
         uniqueIds: [], 
